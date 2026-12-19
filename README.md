@@ -77,7 +77,7 @@ export NC_ADMIN_PASSWORD="$(openssl rand -hex 24)"
 bash configure.sh
 ~~~
 
-Скрипт ждёт SSH до пяти минут. После успешного запуска открыть http://files.vvot24.itiscl.ru/ и войти как **admin** с NC_ADMIN_PASSWORD. Для проверки загрузить тестовый файл.
+Скрипт ждёт SSH до пяти минут. После успешного запуска открыть http://files.vvotNN.itiscl.ru/ и войти как **admin** с NC_ADMIN_PASSWORD. Для проверки загрузить тестовый файл.
 
 ~~~bash
 ip=$(terraform output -raw vm_public_ip)
