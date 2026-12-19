@@ -1,0 +1,10 @@
+.terraform/
+*.tfstate*
+*.tfvars*
+.venv/
+.env*
+inventory.ini
+*.retry
+*.pem
+*.key
+*.tfplan

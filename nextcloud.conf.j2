@@ -1,0 +1,25 @@
+<VirtualHost *:80>
+    # Проверка перезагрузки Apache
+    ServerName {{ nc_domain }}
+    ServerAlias {{ inventory_hostname }}
+    DocumentRoot {{ nc_root }}
+
+    <Directory "{{ nc_root }}">
+        Require all granted
+        AllowOverride All
+        Options FollowSymLinks
+        DirectoryIndex index.php
+        <IfModule mod_dav.c>
+            Dav off
+        </IfModule>
+    </Directory>
+
+    <FilesMatch "\.php$">
+        SetHandler application/x-httpd-php
+    </FilesMatch>
+
+    Alias /.well-known "{{ nc_root }}/.well-known"
+    RewriteEngine On
+    RewriteRule ^/\.well-known/(carddav|caldav)/?$ /remote.php/dav/ [R=301,L]
+    RewriteRule ^/\.well-known/(webfinger|nodeinfo)$ /index.php/.well-known/$1 [PT,L]
+</VirtualHost>
